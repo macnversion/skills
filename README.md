@@ -4,6 +4,15 @@
 
 Skills 是指一组指令、脚本和资源的集合，AI 模型（如 Claude）可以动态加载这些 Skills 来完成特定领域的任务，例如文档处理、代码生成或创意设计。
 
+本项目包含两部分：
+
+| 部分 | 目录 | 作用 |
+|------|------|------|
+| **① Skill 源码** | [`skills/`](skills/) | 开发与维护各 skill 的本体（SKILL.md + scripts + resources） |
+| **② Skills 知识库** | [`skills-handbook/`](skills-handbook/README.md) | 登记「我在 Claude Code / OpenCode / Codex / ZCode / Antigravity 上装了哪些 skill」，含总清单、平台机制对照、重要 skill 的速查表 |
+
+> 装了/卸了 skill？跑 `bash skills-handbook/scripts/snapshot.sh` 刷新各平台安装快照。
+
 ## 1. 目录结构规范
 
 每个 Skill 都必须是一个独立的文件夹，并包含核心的描述文件。

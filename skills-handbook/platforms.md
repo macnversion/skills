@@ -1,0 +1,149 @@
+# 平台机制对照表（Platforms）
+
+> 记录五个 AI 平台加载 skills 的真实机制：装在哪、什么作用域、怎么装/更新。  
+> **实时安装情况**请看 [`snapshots/`](snapshots/)（脚本自动生成），本文件讲的是**机制**，不频繁变动。
+
+---
+
+## 总览矩阵
+
+| 平台 | 安装目录 | 作用域 | 加载机制 | 安装方式 |
+|------|---------|--------|---------|---------|
+| **Claude Code** | `.claude-plugin/marketplace.json`（白名单）+ `~/.claude/skills/` | 全局 | 插件白名单 | `/plugin marketplace add` → `/plugin install` |
+| **OpenCode** | `~/.config/opencode/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / skills-manager / 软链接 |
+| **Codex** | `~/.codex/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / 软链接 |
+| **ZCode** | `~/.zcode/skills/` + `~/.zcode/cli/plugins/cache/` | 全局 | 用户目录扫描 + 插件市场 | 手动 + 插件市场自动 |
+| **Antigravity** | `~/.gemini/antigravity/skills/`（全局）或 `<项目>/.agent/skills/`（工作区） | 全局 + 工作区 | 文件夹扫描 | skills-manager |
+
+---
+
+## Claude Code
+
+### 机制
+Claude Code **不扫描** `skills/` 目录，而是通过一个 **marketplace 白名单** 文件加载插件。即使你在 `skills/` 下放了新文件夹，不写进白名单就不可见——这是刻意设计，防止未完成的草稿被加载。
+
+### 关键路径
+- **白名单文件**：本仓库 `.claude-plugin/marketplace.json`
+- **本地用户目录**：`~/.claude/skills/`（可手动放独立 skill）
+
+### 安装 / 更新
+```bash
+# 1. 注册 marketplace（指向本仓库）
+/plugin marketplace add /path/to/this/repo
+
+# 2. 安装白名单中的 skill
+/plugin install docx
+/plugin list           # 查看已安装
+```
+
+### 新增 skill 时必须做
+编辑 `.claude-plugin/marketplace.json`，在 `plugins` 数组里加一项：
+```json
+{
+  "name": "my-skill",
+  "description": "功能描述",
+  "source": "./skills/my-skill"
+}
+```
+
+---
+
+## OpenCode
+
+### 机制
+直接扫描固定目录下的所有子文件夹（含符号链接），每个子文件夹就是一个 skill。
+
+### 关键路径
+- **唯一目录**：`~/.config/opencode/skills/`
+- **仅支持全局作用域**，不支持工作区。
+
+### 安装 / 更新
+```bash
+# 方式 A：用本仓库的 skills-manager（覆盖式更新，推荐）
+python3 skills-manager/manage_skills.py install docx --target opencode
+python3 skills-manager/manage_skills.py install --all --target opencode
+python3 skills-manager/manage_skills.py list --target opencode
+
+# 方式 B：手动复制或软链接
+cp -R skills/docx ~/.config/opencode/skills/docx
+ln -s /path/to/skill ~/.config/opencode/skills/superpowers
+```
+
+> 注：skills-manager 采用**全量覆盖**（先删后复制），修改请在本仓库 `skills/` 内做，再重新 install。
+
+---
+
+## Codex
+
+### 机制
+与 OpenCode 类似，扫描固定目录下的子文件夹。
+
+### 关键路径
+- **唯一目录**：`~/.codex/skills/`
+- **仅全局作用域**。
+
+### 安装 / 更新
+Codex 没有像 skills-manager 那样的官方脚本，主要靠**手动复制或软链接**：
+```bash
+cp -R skills/my-skill ~/.codex/skills/my-skill
+# 或软链接（便于跟随源更新）
+ln -s /path/to/my-skill ~/.codex/skills/my-skill
+```
+
+---
+
+## ZCode
+
+### 机制
+**双来源**：用户自建目录 + 插件市场缓存。两者都会被加载。
+
+### 关键路径
+| 来源 | 目录 | 说明 |
+|------|------|------|
+| 用户自建/手装 | `~/.zcode/skills/` | 手动放，常是软链接 |
+| 插件市场 | `~/.zcode/cli/plugins/cache/<plugin>/<version>/skills/` | 市场安装后自动缓存 |
+| 市场索引 | `~/.zcode/cli/plugins/marketplaces/<market>/marketplace.json` | 类似 Claude Code 的白名单 |
+
+### 安装 / 更新
+- **插件市场**的 skill：通过 ZCode 的插件命令安装/升级，自动写入 cache。
+- **自建** skill：手动放或软链接到 `~/.zcode/skills/`。
+
+> ZCode 与 Claude Code 同样采用 marketplace 模型，但**多了版本化缓存**目录（`<plugin>/<version>/`）。
+
+---
+
+## Antigravity
+
+### 机制
+扫描固定目录，**支持全局和工作区两种作用域**。
+
+### 关键路径
+| 作用域 | 目录 |
+|--------|------|
+| Global | `~/.gemini/antigravity/skills/`（所有项目可用） |
+| Workspace | `<项目根>/.agent/skills/`（仅当前项目） |
+
+### 安装 / 更新
+```bash
+# 用本仓库的 skills-manager
+python3 skills-manager/manage_skills.py install docx --target antigravity
+python3 skills-manager/manage_skills.py install docx --target antigravity --scope workspace
+python3 skills-manager/manage_skills.py list --target antigravity
+```
+
+---
+
+## 跨平台同步建议
+
+由于不同平台机制差异大，维护「同一 skill 多端可用」时：
+
+1. **本仓库 `skills/` 是唯一事实源（single source of truth）**——所有修改在这里做。
+2. 用 **skills-manager** 同步到 OpenCode / Antigravity（有官方脚本）。
+3. **Claude Code** 靠 marketplace 白名单，**Codex / ZCode 自建** 靠手动复制/软链接。
+4. 跑 `bash skills-handbook/scripts/snapshot.sh` 刷新快照，确认各端真的装上了。
+
+---
+
+## 维护说明
+- 路径变更或新增平台时，更新本文件 + `snapshot.sh` 里的目录变量。
+- `snapshot.sh` 支持环境变量覆盖路径，例如 `CODEX_DIR=/custom/path bash snapshot.sh`。
