@@ -3,3 +3,8 @@ __pycache__/
 .idea/
 .vscode/
 
+# 工具临时文件
+.workbuddy/
+
+# sync-skill.sh 的本地备份目录（外部 skill 更新前的自动备份）
+.skill-backups/

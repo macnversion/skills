@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "外部 skill 来源清单。sync-skill.sh 依据本文件拉取/更新对应 skill。",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "algorithmic-art",
+      "source": "anthropics/skills",
+      "subdir": "skills/algorithmic-art",
+      "branch": "main",
+      "local_path": "skills/algorithmic-art",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "brand-guidelines",
+      "source": "anthropics/skills",
+      "subdir": "skills/brand-guidelines",
+      "branch": "main",
+      "local_path": "skills/brand-guidelines",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "canvas-design",
+      "source": "anthropics/skills",
+      "subdir": "skills/canvas-design",
+      "branch": "main",
+      "local_path": "skills/canvas-design",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "claude-api",
+      "source": "anthropics/skills",
+      "subdir": "skills/claude-api",
+      "branch": "main",
+      "local_path": "skills/claude-api",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "doc-coauthoring",
+      "source": "anthropics/skills",
+      "subdir": "skills/doc-coauthoring",
+      "branch": "main",
+      "local_path": "skills/doc-coauthoring",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "docx",
+      "source": "anthropics/skills",
+      "subdir": "skills/docx",
+      "branch": "main",
+      "local_path": "skills/docx",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropics/skills",
+      "subdir": "skills/frontend-design",
+      "branch": "main",
+      "local_path": "skills/frontend-design",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "internal-comms",
+      "source": "anthropics/skills",
+      "subdir": "skills/internal-comms",
+      "branch": "main",
+      "local_path": "skills/internal-comms",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "mcp-builder",
+      "source": "anthropics/skills",
+      "subdir": "skills/mcp-builder",
+      "branch": "main",
+      "local_path": "skills/mcp-builder",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "pdf",
+      "source": "anthropics/skills",
+      "subdir": "skills/pdf",
+      "branch": "main",
+      "local_path": "skills/pdf",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "pptx",
+      "source": "anthropics/skills",
+      "subdir": "skills/pptx",
+      "branch": "main",
+      "local_path": "skills/pptx",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "skill-creator",
+      "source": "anthropics/skills",
+      "subdir": "skills/skill-creator",
+      "branch": "main",
+      "local_path": "skills/skill-creator",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "slack-gif-creator",
+      "source": "anthropics/skills",
+      "subdir": "skills/slack-gif-creator",
+      "branch": "main",
+      "local_path": "skills/slack-gif-creator",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "theme-factory",
+      "source": "anthropics/skills",
+      "subdir": "skills/theme-factory",
+      "branch": "main",
+      "local_path": "skills/theme-factory",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "web-artifacts-builder",
+      "source": "anthropics/skills",
+      "subdir": "skills/web-artifacts-builder",
+      "branch": "main",
+      "local_path": "skills/web-artifacts-builder",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "webapp-testing",
+      "source": "anthropics/skills",
+      "subdir": "skills/webapp-testing",
+      "branch": "main",
+      "local_path": "skills/webapp-testing",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    },
+    {
+      "name": "xlsx",
+      "source": "anthropics/skills",
+      "subdir": "skills/xlsx",
+      "branch": "main",
+      "local_path": "skills/xlsx",
+      "origin": "anthropic-official",
+      "note": "Anthropic 官方示例 skill"
+    }
+  ]
+}
