@@ -173,7 +173,7 @@ cp -R /path/to/this/repo/skills/docx .agent/skills/docx
 由于不同平台机制差异大，维护「同一 skill 多端可用」时：
 
 1. **本仓库 `skills/` 是唯一事实源（single source of truth）**——所有修改在这里做。
-2. **DSH** 通过项目级 `.dsh/skills/` 或用户级 `~/.dsh/skills/` 的软链接同步（本仓库已接入）。
+2. **DSH** 通过项目级 `.dsh/skills/` 或用户级 `~/.dsh/skills/` 的软链接同步（本仓库仅做筛选，不自动安装）。
 3. **Claude Code** 靠 marketplace 白名单，**OpenCode / Codex / ZCode / Antigravity** 靠手动复制/软链接。
 4. 跑 `bash skills-handbook/scripts/snapshot.sh` 刷新快照，确认各端真的装上了。
 

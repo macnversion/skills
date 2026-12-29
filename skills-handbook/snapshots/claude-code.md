@@ -1,6 +1,6 @@
 # Claude Code · 已安装 Skills 快照
 
-> 自动生成：`2026-12-29 22:55:04 +0800` · 来源：`bash skills-handbook/scripts/snapshot.sh`
+> 自动生成：`2026-12-29 22:56:20 +0800` · 来源：`bash skills-handbook/scripts/snapshot.sh`
 > Claude Code 通过 marketplace 插件白名单加载，仓库内 `skills/` 不会自动可见。
 
 ## 白名单（本仓库 marketplace.json）

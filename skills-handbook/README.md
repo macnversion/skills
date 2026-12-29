@@ -75,7 +75,7 @@ bash skills-handbook/scripts/snapshot.sh list
 
 | 平台 | 状态 |
 |------|------|
-| DeepSeek Harness (DSH) | ✅ 项目级 `.dsh/skills`、`.agents/skills`；用户级 `~/.dsh/skills`、`~/.agents/skills` |
+| DeepSeek Harness (DSH) | ✅ 仅快照扫描：项目级 `.dsh/skills`、`.agents/skills`；用户级 `~/.dsh/skills`、`~/.agents/skills` |
 | Claude Code | ✅ 通过 marketplace.json 白名单扫描 |
 | OpenCode | ✅ `~/.config/opencode/skills/` |
 | Codex | ✅ `~/.codex/skills/` |

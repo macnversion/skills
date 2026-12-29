@@ -2,7 +2,7 @@
 
 > 一张表看懂：**每个 skill 装在哪些平台**。  
 > 实时数据以 [`snapshots/`](snapshots/) 为准（脚本生成）；本表是**人维护的总览**，可加备注。  
-> 最后核对：2026-12-29（以 DSH 为主入口清理后，基于真实扫描）
+> 最后核对：2026-12-29（以 DSH 为参照清理后，基于真实扫描）
 
 > **维护约定**：安装/卸载某 skill 后，跑一次 `bash skills-handbook/scripts/snapshot.sh` 刷新快照，然后回来更新本表的勾。
 
@@ -14,13 +14,13 @@
 > - 第一轮移除 11 个过时/低价值的上游示例（algorithmic-art、brand-guidelines、canvas-design、doc-coauthoring、internal-comms、slack-gif-creator、theme-factory、web-artifacts-builder、webapp-testing、academy-guide、discernment-nudge）。
 > - 第二轮按 DSH 视角移除 5 个：`docx` / `pptx` / `xlsx`（与 DSH `office-*` / Univer 重叠且冲突）、`skill-creator`（DSH 用 `dsh-doc`，评测脚本依赖 `claude -p`）、`claude-api`（Claude 专用）。
 
-当前保留 3 个，已接入 **DSH**（项目级 `.dsh/skills/` + 用户级 `~/.dsh/skills/` 软链接）和 **Claude Code** 白名单：
+当前保留 3 个，仅保留在仓库中，**未安装到 DSH**；Claude Code 白名单保留兼容：
 
 | Skill | 类别 | DSH | Claude Code | OpenCode | Codex | ZCode | 备注 |
 |-------|------|:---:|:---:|:---:|:---:|:---:|------|
-| `pdf` | 文档 | ✅ | ✅ | – | – | – | PDF 处理（DSH 无原生 PDF skill） |
-| `frontend-design` | 前端 | ✅ | ✅ | – | – | – | 前端 UI 设计指导 |
-| `mcp-builder` | 工具 | ✅ | ✅ | – | – | – | MCP server 构建 |
+| `pdf` | 文档 | – | ✅ | – | – | – | PDF 处理（DSH 无原生 PDF skill） |
+| `frontend-design` | 前端 | – | ✅ | – | – | – | 前端 UI 设计指导 |
+| `mcp-builder` | 工具 | – | ✅ | – | – | – | MCP server 构建 |
 
 ---
 

@@ -1,6 +1,6 @@
 # Agent Skills (Macnversion Fork)
 
-本项目是 Anthropic Agent Skills 的 Fork 版本，现以 **DeepSeek Harness (DSH)** 为主要入口进行策展。经过 2026-12-29 清理，只保留对 DSH 仍有增量价值的 3 个 Skill：
+本项目是 Anthropic Agent Skills 的 Fork 版本，现以 **DeepSeek Harness (DSH)** 的能力为参照进行策展。经过 2026-12-29 清理，只保留对 DSH 仍有增量价值的 3 个 Skill：
 
 `pdf` · `frontend-design` · `mcp-builder`
 
@@ -18,9 +18,9 @@
 
 > 装了/卸了 skill？跑 `bash skills-handbook/scripts/snapshot.sh` 刷新各平台安装快照。
 
-## 1. 在 DeepSeek Harness (DSH) 中使用
+## 1. DeepSeek Harness (DSH) 对比视角
 
-DSH 的本地 skill provider 直接扫描以下目录，识别一级的 `<name>/SKILL.md` 或扁平 `<name>.md`（不递归）：
+本仓库只做筛选与留存，**不会自动安装到 DSH**。DSH 的本地 skill provider 扫描以下目录，识别一级的 `<name>/SKILL.md` 或扁平 `<name>.md`（不递归）：
 
 | 优先级 | 来源 | 路径 |
 |---|---|---|
@@ -30,20 +30,6 @@ DSH 的本地 skill provider 直接扫描以下目录，识别一级的 `<name>/
 | 500 | 用户级（共享） | `~/.agents/skills/` |
 
 项目根 = 最近的 `.git` 祖先目录。frontmatter 必填 `name`（kebab-case）与 `description`，可选 `whenToUse`、`metadata`、`disable-model-invocation`、`user-invocable`。
-
-本仓库已通过软链接接入 DSH：
-
-- **项目级**：`.dsh/skills/<name>` → `../../skills/<name>`（在本仓库内工作时生效）
-- **用户级**：`~/.dsh/skills/<name>` → 本仓库 `skills/<name>`（全局生效）
-
-手动安装示例：
-
-```bash
-mkdir -p ~/.dsh/skills
-ln -s "$PWD/skills/pdf" ~/.dsh/skills/pdf
-ln -s "$PWD/skills/frontend-design" ~/.dsh/skills/frontend-design
-ln -s "$PWD/skills/mcp-builder" ~/.dsh/skills/mcp-builder
-```
 
 > DSH 内置/插件提供的 skills（`office`、`univer`、`bcdp-browser`、`computer-use`、`feishu`、`dsh-doc` 等）由各插件包提供，不占用本仓库。
 
@@ -105,8 +91,7 @@ Claude Code 通过 `.claude-plugin/marketplace.json` **白名单**加载插件�
 
 1. 在 `skills/` 下创建新文件夹（如 `my-new-tool`）。
 2. 在该文件夹内创建 `SKILL.md`，按规范编写 frontmatter 与指令。
-3. 在 `.dsh/skills/` 下创建软链接：`ln -s ../../skills/my-new-tool .dsh/skills/my-new-tool`。
-4. 如需兼容 Claude Code，编辑 `.claude-plugin/marketplace.json`，在 `plugins` 数组中添加一项：
+3. 如需兼容 Claude Code，编辑 `.claude-plugin/marketplace.json`，在 `plugins` 数组中添加一项：
    ```json
    {
      "name": "my-new-tool",
@@ -114,7 +99,7 @@ Claude Code 通过 `.claude-plugin/marketplace.json` **白名单**加载插件�
      "source": "./skills/my-new-tool"
    }
    ```
-5. 运行 `bash skills-handbook/scripts/snapshot.sh` 刷新平台快照。
+4. 运行 `bash skills-handbook/scripts/snapshot.sh` 刷新平台快照。
 
 ---
 
@@ -143,8 +128,8 @@ git merge upstream/main
 
 ## 6. 常见问题
 
-**Q: 我在 skills 目录下加了文件，为什么 DSH 看不到？**
-A: DSH 只扫描项目级 `.dsh/skills`、`.agents/skills` 与用户级 `~/.dsh/skills`、`~/.agents/skills` 下的一级目录。确认已创建软链接或复制到这些目录，且 `SKILL.md` 的 frontmatter 包含 `name` 和 `description`。
+**Q: 这些 Skill 会自动出现在 DSH 里吗？**
+A: 不会。本仓库只做筛选和留存，不安装到 DSH。DSH 只扫描项目级 `.dsh/skills`、`.agents/skills` 与用户级 `~/.dsh/skills`、`~/.agents/skills` 下的一级目录；如需使用，请自行复制或软链接到这些目录，并确保 `SKILL.md` 的 frontmatter 包含 `name` 和 `description`。
 
 **Q: 我在 skills 目录下加了文件，为什么 Claude Code 看不到？**
 A: 请检查 `.claude-plugin/marketplace.json`。Claude Code 只加载该文件中列出的插件。
