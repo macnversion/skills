@@ -52,8 +52,7 @@
 
 > 装了新 skill 但还没来得及建速查表 / 备注的，先记在这里，避免遗忘。
 
-- [x] 给 `superpowers` 系列建一张总速查表 → [`cheatsheets/superpowers.md`](cheatsheets/superpowers.md)
-- [x] 给 `yao-meta-skill` 建速查表 → [`cheatsheets/yao-meta-skill.md`](cheatsheets/yao-meta-skill.md)
+（2026-12-29 清理：已移除 `superpowers`、`yao-meta-skill` 速查表，当前仅保留 `docx` 速查表与模板。）
 
 ---
 

@@ -1,21 +1,22 @@
 # Agent Skills (Macnversion Fork)
 
-本项目是 Anthropic Agent Skills 的 Fork 版本，旨在收集和管理适用于 AI Agent 的各种能力（Skills）。
+本项目是 Anthropic Agent Skills 的 Fork 版本。经过 2026-12-29 的清理，只保留上游仍在活跃维护、对当前 Agent 工作流仍有价值的 8 个 Skill：
 
-Skills 是指一组指令、脚本和资源的集合，AI 模型（如 Claude）可以动态加载这些 Skills 来完成特定领域的任务，例如文档处理、代码生成或创意设计。
+`claude-api` · `docx` · `pdf` · `pptx` · `xlsx` · `frontend-design` · `mcp-builder` · `skill-creator`
 
-本项目包含两部分：
+本项目包含三部分：
 
 | 部分 | 目录 | 作用 |
 |------|------|------|
-| **① Skill 源码** | [`skills/`](skills/) | 开发与维护各 skill 的本体（SKILL.md + scripts + resources） |
-| **② Skills 知识库** | [`skills-handbook/`](skills-handbook/README.md) | 登记「我在 Claude Code / OpenCode / Codex / ZCode / Antigravity 上装了哪些 skill」，含总清单、平台机制对照、重要 skill 的速查表 |
+| **① Skill 源码** | [`skills/`](skills/) | 当前保留的 8 个 Skill 本体（SKILL.md + scripts + resources） |
+| **② Skills 知识库** | [`skills-handbook/`](skills-handbook/README.md) | 登记各平台已装 Skills、平台机制对照、安装快照与速查表 |
+| **③ 同步工具** | [`tools/`](tools/) | `sync-skill.sh` + `skill-sources.json`，按来源更新上游 Skill |
 
 > 装了/卸了 skill？跑 `bash skills-handbook/scripts/snapshot.sh` 刷新各平台安装快照。
 
 ## 1. 目录结构规范
 
-每个 Skill 都必须是一个独立的文件夹，并包含核心的描述文件。
+每个 Skill 都是一个独立文件夹，并包含核心描述文件 `SKILL.md`。
 
 ### 标准结构示例
 ```text
@@ -41,144 +42,67 @@ description: 简短描述这个 Skill 的功能和适用场景
 
 ---
 
-## 2. 安装与使用指南
+## 2. 安装与使用
 
-本项目支持两种主流的使用场景：**Claude Code** (命令行工具) 和 **Open Code** (开源环境)。
+### Claude Code (Marketplace 模式)
 
-### 场景 A: Claude Code (Marketplace 模式)
+Claude Code 通过 `.claude-plugin/marketplace.json` **白名单**加载插件：在 `skills/` 下添加新文件夹不会自动可见，必须显式登记。
 
-在 Claude Code 中，Skills 是通过 Marketplace 插件的形式加载的。
+```bash
+# 1. 注册 Marketplace
+/plugin marketplace add /path/to/this/repo
 
-#### 核心机制：白名单
-本项目根目录下的 `.claude-plugin/marketplace.json` 文件充当了 **白名单**。
-*   **注意**：在 `skills/` 目录下添加新文件夹 **不会** 自动对 Claude Code 可见。
-*   **必须**：您必须在 `marketplace.json` 的 `plugins` 列表中显式添加该 Skill 的配置，Claude Code 才能识别和安装它。
+# 2. 安装 Skill
+/plugin install docx
+/plugin install pdf
 
-#### 安装步骤
-1.  **注册 Marketplace**:
-    在 Claude Code 终端运行：
-    ```bash
-    /plugin marketplace add src  # 如果是在当前目录运行
-    # 或者指定绝对路径
-    /plugin marketplace add /path/to/this/repo
-    ```
+# 查看已安装
+/plugin list
+```
 
-2.  **安装 Skill**:
-    ```bash
-    /plugin install docx      # 安装单个 Skill
-    /plugin install pdf       # 安装单个 Skill
-    ```
-    *提示：运行 `/plugin list` 可以查看当前已安装的 Skill。*
+### 其它平台 (OpenCode / Codex / ZCode / Antigravity)
 
----
-
-### 场景 B: Open Code / Antigravity (独立环境)
-
-Open Code 和 Antigravity 等工具通常通过读取本地特定的配置文件目录来加载 Skills。本项目提供了一个统一的自动化脚本，方便您将 Skills 同步到不同 AI 助手的配置环境中。
-
-#### Skills Manager 工具
-我们提供了一个统一的 Python 脚本 `skills-manager/manage_skills.py`，它支持：
-- ✅ Open Code 和 Antigravity 两种目标
-- ✅ 全局 (Global) 和工作区 (Workspace) 两种作用域
-- ✅ 安装、列出、移除操作
-- ✅ 覆盖式更新，确保版本一致
-
-该脚本执行 **安装** 操作时，采用 **全量覆盖** 模式（先删除目标文件夹，再复制新文件），以确保您的环境始终是最新的。
-
-#### 使用方法
-
-1.  **安装/更新 Skill** (覆盖模式):
-    ```bash
-    # Open Code: 安装单个 Skill
-    python3 skills-manager/manage_skills.py install pdf --target opencode
-    
-    # Open Code: 安装所有 Skills
-    python3 skills-manager/manage_skills.py install --all --target opencode
-    
-    # Antigravity: 安装到全局
-    python3 skills-manager/manage_skills.py install pdf --target antigravity
-    
-    # Antigravity: 安装到工作区
-    python3 skills-manager/manage_skills.py install pdf --target antigravity --scope workspace
-    ```
-
-2.  **查看已安装列表**:
-    ```bash
-    # Open Code
-    python3 skills-manager/manage_skills.py list --target opencode
-    
-    # Antigravity (全局)
-    python3 skills-manager/manage_skills.py list --target antigravity
-    
-    # Antigravity (工作区)
-    python3 skills-manager/manage_skills.py list --target antigravity --scope workspace
-    ```
-
-3.  **删除 Skill**:
-    ```bash
-    python3 skills-manager/manage_skills.py remove pdf --target opencode
-    python3 skills-manager/manage_skills.py remove pdf --target antigravity
-    ```
-
-4.  **查看帮助**:
-    ```bash
-    python3 skills-manager/manage_skills.py --help
-    ```
-
-详细使用说明可运行 `python3 skills-manager/manage_skills.py --help` 查看。
+各平台的安装目录、作用域与手动复制/软链接方式见 [skills-handbook/platforms.md](skills-handbook/platforms.md)。
 
 ---
 
 ## 3. 开发须知
 
-如果您想添加一个新的 Skill：
+新增一个 Skill：
 
-1.  在 `skills/` 下创建一个新文件夹（例如 `my-new-tool`）。
-2.  在该文件夹内创建 `SKILL.md`，并按照规范编写。
-3.  **(针对 Open Code / Antigravity)**: 直接运行 `python3 skills-manager/manage_skills.py install my-new-tool --target <opencode|antigravity>` 即可测试。
-4.  **(针对 Claude Code)**: 编辑 `.claude-plugin/marketplace.json`，在 `plugins` 数组中添加一项：
-    ```json
-    {
-      "name": "my-new-tool",
-      "description": "Your description here",
-      "source": "./skills/my-new-tool"
-    }
-    ```
+1. 在 `skills/` 下创建新文件夹（如 `my-new-tool`）。
+2. 在该文件夹内创建 `SKILL.md`，按规范编写 frontmatter 与指令。
+3. 编辑 `.claude-plugin/marketplace.json`，在 `plugins` 数组中添加一项：
+   ```json
+   {
+     "name": "my-new-tool",
+     "description": "Your description here",
+     "source": "./skills/my-new-tool"
+   }
+   ```
+4. 运行 `bash skills-handbook/scripts/snapshot.sh` 刷新平台快照。
 
-## 4. Skills Manager 详细使用指南
+---
 
-### 作用域说明
+## 4. 同步上游 Skill
 
-#### Open Code
-- **Global**: `~/.config/opencode/skills/`
-- Open Code 仅支持全局作用域
-
-#### Antigravity
-- **Global**: `~/.gemini/antigravity/skills/` - 所有项目可用
-- **Workspace**: `<项目>/.agent/skills/` - 仅当前项目可用
-
-### 快速命令参考
-
-| 操作 | Open Code | Antigravity (Global) | Antigravity (Workspace) |
-|------|-----------|---------------------|-------------------------|
-| 安装单个 | `--target opencode install <name>` | `--target antigravity install <name>` | `--target antigravity --scope workspace install <name>` |
-| 安装所有 | `--target opencode install --all` | `--target antigravity install --all` | `--target antigravity --scope workspace install --all` |
-| 列出已安装 | `--target opencode list` | `--target antigravity list` | `--target antigravity --scope workspace list` |
-| 移除单个 | `--target opencode remove <name>` | `--target antigravity remove <name>` | `--target antigravity --scope workspace remove <name>` |
-| 移除所有 | `--target opencode remove --all` | `--target antigravity remove --all` | `--target antigravity --scope workspace remove --all` |
-
-### 迁移指南
-
-如果你之前使用旧的安装器，可以这样迁移：
+所有 Skill 的来源记录在 `tools/skill-sources.json`，统一由 `tools/sync-skill.sh` 管理：
 
 ```bash
-# 从 opencode-installer 迁移
-# 旧: python opencode-installer/manage_skills.py install --all
-# 新: python skills-manager/manage_skills.py --target opencode install --all
+./tools/sync-skill.sh list                 # 列出已登记的外部 skill
+./tools/sync-skill.sh status               # 检查本地 vs 上游差异
+./tools/sync-skill.sh update <name>        # 更新单个（先备份再覆盖）
+./tools/sync-skill.sh update --all         # 更新全部
+./tools/sync-skill.sh add <repo> <subdir> <name>  # 登记新来源
+```
 
-# 从 antigravity-installer 迁移
-# 旧: python antigravity-installer/manage_antigravity_skills.py install --all
-# 新: python skills-manager/manage_skills.py --target antigravity install --all
+> 更新前会自动备份本地副本到 `.skill-backups/`。
+
+也可以直接同步整个上游仓库：
+
+```bash
+git fetch upstream
+git merge upstream/main
 ```
 
 ---
@@ -186,16 +110,10 @@ Open Code 和 Antigravity 等工具通常通过读取本地特定的配置文件
 ## 5. 常见问题
 
 **Q: 我在 skills 目录下加了文件，为什么 Claude Code 看不到？**
-A: 请检查 `.claude-plugin/marketplace.json`。Claude Code 只加载该文件中列出的插件。这是为了防止未完成的草稿代码意外被加载。
+A: 请检查 `.claude-plugin/marketplace.json`。Claude Code 只加载该文件中列出的插件。
 
-**Q: skills-manager 会覆盖我的修改吗？**
-A: **是的**。为了保持版本一致性，该脚本在安装时会先删除目标目录中的旧版本。请始终在本项目 (`skills/` 目录) 中进行修改，然后使用脚本发布到目标环境。
+**Q: 上游更新后，已删除的 Skill 会不会又回来？**
+A: 如果直接 `git merge upstream/main`，上游重新引入的文件会回来。更推荐用 `tools/sync-skill.sh` 只更新当前保留的 Skill；若做整仓合并，合并后需重新检查 `skills/` 与白名单。
 
-**Q: 如何更新已安装的 skill？**
-A: 直接重新安装即可，脚本会自动覆盖旧版本：
-```bash
-python skills-manager/manage_skills.py --target <opencode|antigravity> install <skill-name>
-```
-
-**Q: Open Code 支持 Workspace 吗？**
-A: 不支持。Open Code 仅支持全局作用域。如果指定 `--scope workspace`，脚本会自动忽略并使用全局作用域。
+**Q: 同步工具会覆盖我的修改吗？**
+A: 会。`sync-skill.sh` 更新时会先备份本地副本到 `.skill-backups/` 再覆盖；请在本仓库 `skills/` 内做修改并注意合并。

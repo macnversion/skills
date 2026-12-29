@@ -10,10 +10,10 @@
 | 平台 | 安装目录 | 作用域 | 加载机制 | 安装方式 |
 |------|---------|--------|---------|---------|
 | **Claude Code** | `.claude-plugin/marketplace.json`（白名单）+ `~/.claude/skills/` | 全局 | 插件白名单 | `/plugin marketplace add` → `/plugin install` |
-| **OpenCode** | `~/.config/opencode/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / skills-manager / 软链接 |
+| **OpenCode** | `~/.config/opencode/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / 软链接 |
 | **Codex** | `~/.codex/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / 软链接 |
 | **ZCode** | `~/.zcode/skills/` + `~/.zcode/cli/plugins/cache/` | 全局 | 用户目录扫描 + 插件市场 | 手动 + 插件市场自动 |
-| **Antigravity** | `~/.gemini/antigravity/skills/`（全局）或 `<项目>/.agent/skills/`（工作区） | 全局 + 工作区 | 文件夹扫描 | skills-manager |
+| **Antigravity** | `~/.gemini/antigravity/skills/`（全局）或 `<项目>/.agent/skills/`（工作区） | 全局 + 工作区 | 文件夹扫描 | 手动复制 / 软链接 |
 
 ---
 
@@ -58,18 +58,14 @@ Claude Code **不扫描** `skills/` 目录，而是通过一个 **marketplace �
 - **仅支持全局作用域**，不支持工作区。
 
 ### 安装 / 更新
+手动复制或软链接（覆盖前先删除旧目录，确保一致）：
 ```bash
-# 方式 A：用本仓库的 skills-manager（覆盖式更新，推荐）
-python3 skills-manager/manage_skills.py install docx --target opencode
-python3 skills-manager/manage_skills.py install --all --target opencode
-python3 skills-manager/manage_skills.py list --target opencode
-
-# 方式 B：手动复制或软链接
+rm -rf ~/.config/opencode/skills/docx
 cp -R skills/docx ~/.config/opencode/skills/docx
-ln -s /path/to/skill ~/.config/opencode/skills/superpowers
-```
 
-> 注：skills-manager 采用**全量覆盖**（先删后复制），修改请在本仓库 `skills/` 内做，再重新 install。
+# 或软链接（便于跟随源更新）
+ln -s "$PWD/skills/docx" ~/.config/opencode/skills/docx
+```
 
 ---
 
@@ -83,7 +79,7 @@ ln -s /path/to/skill ~/.config/opencode/skills/superpowers
 - **仅全局作用域**。
 
 ### 安装 / 更新
-Codex 没有像 skills-manager 那样的官方脚本，主要靠**手动复制或软链接**：
+手动复制或软链接：
 ```bash
 cp -R skills/my-skill ~/.codex/skills/my-skill
 # 或软链接（便于跟随源更新）
@@ -124,11 +120,14 @@ ln -s /path/to/my-skill ~/.codex/skills/my-skill
 | Workspace | `<项目根>/.agent/skills/`（仅当前项目） |
 
 ### 安装 / 更新
+手动复制或软链接到对应作用域目录：
 ```bash
-# 用本仓库的 skills-manager
-python3 skills-manager/manage_skills.py install docx --target antigravity
-python3 skills-manager/manage_skills.py install docx --target antigravity --scope workspace
-python3 skills-manager/manage_skills.py list --target antigravity
+# 全局
+cp -R skills/docx ~/.gemini/antigravity/skills/docx
+
+# 工作区（在项目根目录执行）
+mkdir -p .agent/skills
+cp -R /path/to/this/repo/skills/docx .agent/skills/docx
 ```
 
 ---
@@ -138,7 +137,7 @@ python3 skills-manager/manage_skills.py list --target antigravity
 由于不同平台机制差异大，维护「同一 skill 多端可用」时：
 
 1. **本仓库 `skills/` 是唯一事实源（single source of truth）**——所有修改在这里做。
-2. 用 **skills-manager** 同步到 OpenCode / Antigravity（有官方脚本）。
+2. 用**手动复制或软链接**同步到 OpenCode / Antigravity 等平台（见上文）。
 3. **Claude Code** 靠 marketplace 白名单，**Codex / ZCode 自建** 靠手动复制/软链接。
 4. 跑 `bash skills-handbook/scripts/snapshot.sh` 刷新快照，确认各端真的装上了。
 
