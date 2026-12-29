@@ -27,6 +27,10 @@ CODEX_DIR="${CODEX_DIR:-$HOME/.codex/skills}"
 ZCODE_USER_DIR="${ZCODE_USER_DIR:-$HOME/.zcode/skills}"
 ZCODE_PLUGINS_DIR="${ZCODE_PLUGINS_DIR:-$HOME/.zcode/cli/plugins/cache}"
 CLAUDE_LOCAL_DIR="${CLAUDE_LOCAL_DIR:-$HOME/.claude/skills}"
+DSH_USER_DIR="${DSH_USER_DIR:-$HOME/.dsh/skills}"
+DSH_PROJECT_DIR="${DSH_PROJECT_DIR:-$REPO_ROOT/.dsh/skills}"
+AGENTS_USER_DIR="${AGENTS_USER_DIR:-$HOME/.agents/skills}"
+AGENTS_PROJECT_DIR="${AGENTS_PROJECT_DIR:-$REPO_ROOT/.agents/skills}"
 
 # ---- 收集目录下的 skill 文件夹名到全局数组 SKILLS ----
 SKILLS=()
@@ -59,6 +63,71 @@ render_skill() {
   else
     printf -- '- **%s** — `%s`\n' "$name" "$location"
   fi
+}
+
+# ============================================================
+# DeepSeek Harness (DSH) —— 项目级 + 用户级 skills 根目录
+# ============================================================
+gen_dsh() {
+  local out="$SNAP_DIR/dsh.md"
+  {
+    echo "# DeepSeek Harness (DSH) · 已安装 Skills 快照"
+    echo ""
+    echo "> 自动生成：\`$GEN_TIME\` · 来源：\`bash skills-handbook/scripts/snapshot.sh\`"
+    echo "> DSH 按以下顺序扫描本地 skills；仅识别一级目录 \`<name>/SKILL.md\` 或扁平 \`<name>.md\`。"
+    echo ""
+    echo "## 项目级 \`.dsh/skills/\`"
+    echo ""
+    echo "目录：\`$DSH_PROJECT_DIR\`"
+    echo ""
+    collect_dir "$DSH_PROJECT_DIR"
+    if ((${#SKILLS[@]})); then
+      local s
+      for s in "${SKILLS[@]}"; do render_skill "$s" "$DSH_PROJECT_DIR/$s"; done
+    else
+      echo "_（无）_"
+    fi
+    echo ""
+    echo "## 项目级 \`.agents/skills/\`"
+    echo ""
+    echo "目录：\`$AGENTS_PROJECT_DIR\`"
+    echo ""
+    collect_dir "$AGENTS_PROJECT_DIR"
+    if ((${#SKILLS[@]})); then
+      local s
+      for s in "${SKILLS[@]}"; do render_skill "$s" "$AGENTS_PROJECT_DIR/$s"; done
+    else
+      echo "_（无）_"
+    fi
+    echo ""
+    echo "## 用户级 \`~/.dsh/skills/\`"
+    echo ""
+    echo "目录：\`$DSH_USER_DIR\`"
+    echo ""
+    collect_dir "$DSH_USER_DIR"
+    if ((${#SKILLS[@]})); then
+      local s
+      for s in "${SKILLS[@]}"; do render_skill "$s" "$DSH_USER_DIR/$s"; done
+    else
+      echo "_（无）_"
+    fi
+    echo ""
+    echo "## 用户级 \`~/.agents/skills/\`"
+    echo ""
+    echo "目录：\`$AGENTS_USER_DIR\`"
+    echo ""
+    collect_dir "$AGENTS_USER_DIR"
+    if ((${#SKILLS[@]})); then
+      local s
+      for s in "${SKILLS[@]}"; do render_skill "$s" "$AGENTS_USER_DIR/$s"; done
+    else
+      echo "_（无）_"
+    fi
+    echo ""
+    echo "> 说明：DSH 内置/插件提供的 skills（office、univer、bcdp-browser、computer-use、dsh-doc 等）来自各插件包，不在此扫描范围。"
+    echo ""
+  } > "$out"
+  echo "  ✓ $out"
 }
 
 # ============================================================
@@ -249,6 +318,7 @@ main() {
   echo ""
   if [[ "$MODE" == "write" ]]; then
     mkdir -p "$SNAP_DIR"
+    gen_dsh
     gen_claude_code
     gen_opencode
     gen_codex
@@ -257,6 +327,14 @@ main() {
     echo ""
     echo "✅ 完成。inventory.md / cheatsheets/ 未被修改。"
   elif [[ "$MODE" == "list" ]]; then
+    echo "[DSH project .dsh] $DSH_PROJECT_DIR"
+    collect_dir "$DSH_PROJECT_DIR"; for_list
+    echo "[DSH project .agents] $AGENTS_PROJECT_DIR"
+    collect_dir "$AGENTS_PROJECT_DIR"; for_list
+    echo "[DSH user ~/.dsh] $DSH_USER_DIR"
+    collect_dir "$DSH_USER_DIR"; for_list
+    echo "[DSH user ~/.agents] $AGENTS_USER_DIR"
+    collect_dir "$AGENTS_USER_DIR"; for_list
     echo "[Claude Code 白名单]"
     if [[ -f "$CLAUDE_MARKET" ]]; then
       python3 - "$CLAUDE_MARKET" <<'PY' 2>/dev/null || echo "  (跳过)"

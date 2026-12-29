@@ -4,24 +4,6 @@
   "version": "1.0.0",
   "skills": [
     {
-      "name": "claude-api",
-      "source": "anthropics/skills",
-      "subdir": "skills/claude-api",
-      "branch": "main",
-      "local_path": "skills/claude-api",
-      "origin": "anthropic-official",
-      "note": "Anthropic 官方示例 skill"
-    },
-    {
-      "name": "docx",
-      "source": "anthropics/skills",
-      "subdir": "skills/docx",
-      "branch": "main",
-      "local_path": "skills/docx",
-      "origin": "anthropic-official",
-      "note": "Anthropic 官方示例 skill"
-    },
-    {
       "name": "frontend-design",
       "source": "anthropics/skills",
       "subdir": "skills/frontend-design",
@@ -45,33 +27,6 @@
       "subdir": "skills/pdf",
       "branch": "main",
       "local_path": "skills/pdf",
-      "origin": "anthropic-official",
-      "note": "Anthropic 官方示例 skill"
-    },
-    {
-      "name": "pptx",
-      "source": "anthropics/skills",
-      "subdir": "skills/pptx",
-      "branch": "main",
-      "local_path": "skills/pptx",
-      "origin": "anthropic-official",
-      "note": "Anthropic 官方示例 skill"
-    },
-    {
-      "name": "skill-creator",
-      "source": "anthropics/skills",
-      "subdir": "skills/skill-creator",
-      "branch": "main",
-      "local_path": "skills/skill-creator",
-      "origin": "anthropic-official",
-      "note": "Anthropic 官方示例 skill"
-    },
-    {
-      "name": "xlsx",
-      "source": "anthropics/skills",
-      "subdir": "skills/xlsx",
-      "branch": "main",
-      "local_path": "skills/xlsx",
       "origin": "anthropic-official",
       "note": "Anthropic 官方示例 skill"
     }

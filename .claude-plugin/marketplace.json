@@ -15,39 +15,14 @@
       "source": "./skills/frontend-design"
     },
     {
-      "name": "docx",
-      "description": "Comprehensive document creation, editing, and analysis for .docx files.",
-      "source": "./skills/docx"
-    },
-    {
       "name": "pdf",
       "description": "Comprehensive PDF manipulation toolkit for extracting text, creating, merging, and handling forms.",
       "source": "./skills/pdf"
     },
     {
-      "name": "pptx",
-      "description": "Presentation creation, editing, and analysis for .pptx files.",
-      "source": "./skills/pptx"
-    },
-    {
-      "name": "xlsx",
-      "description": "Comprehensive spreadsheet creation, editing, and analysis for .xlsx files.",
-      "source": "./skills/xlsx"
-    },
-    {
       "name": "mcp-builder",
       "description": "Guide for creating high-quality MCP servers in Python or TypeScript.",
       "source": "./skills/mcp-builder"
-    },
-    {
-      "name": "skill-creator",
-      "description": "Guide for creating effective skills that extend Claude's capabilities.",
-      "source": "./skills/skill-creator"
-    },
-    {
-      "name": "claude-api",
-      "description": "Claude API and SDK documentation skill for building LLM-powered applications",
-      "source": "./skills/claude-api"
     }
   ]
 }

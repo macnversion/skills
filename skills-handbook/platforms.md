@@ -1,6 +1,6 @@
 # 平台机制对照表（Platforms）
 
-> 记录五个 AI 平台加载 skills 的真实机制：装在哪、什么作用域、怎么装/更新。  
+> 记录六个 AI 平台加载 skills 的真实机制：装在哪、什么作用域、怎么装/更新（DSH 为主入口）。  
 > **实时安装情况**请看 [`snapshots/`](snapshots/)（脚本自动生成），本文件讲的是**机制**，不频繁变动。
 
 ---
@@ -9,11 +9,47 @@
 
 | 平台 | 安装目录 | 作用域 | 加载机制 | 安装方式 |
 |------|---------|--------|---------|---------|
+| **DeepSeek Harness (DSH)** | 项目级 `.dsh/skills/`、`.agents/skills/`；用户级 `~/.dsh/skills/`、`~/.agents/skills/` | 全局 + 项目 | 文件夹扫描（`<name>/SKILL.md` 或 `<name>.md`，仅一级） | 手动复制 / 软链接 |
 | **Claude Code** | `.claude-plugin/marketplace.json`（白名单）+ `~/.claude/skills/` | 全局 | 插件白名单 | `/plugin marketplace add` → `/plugin install` |
 | **OpenCode** | `~/.config/opencode/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / 软链接 |
 | **Codex** | `~/.codex/skills/` | 仅全局 | 文件夹扫描 | 手动复制 / 软链接 |
 | **ZCode** | `~/.zcode/skills/` + `~/.zcode/cli/plugins/cache/` | 全局 | 用户目录扫描 + 插件市场 | 手动 + 插件市场自动 |
 | **Antigravity** | `~/.gemini/antigravity/skills/`（全局）或 `<项目>/.agent/skills/`（工作区） | 全局 + 工作区 | 文件夹扫描 | 手动复制 / 软链接 |
+
+---
+
+## DeepSeek Harness (DSH)
+
+### 机制
+DSH 的本地 skill provider 直接扫描本地目录，识别一级的 `<name>/SKILL.md` 或扁平 `<name>.md`（不递归），并按优先级合并：项目级高于用户级，同名时高优先级覆盖低优先级。
+
+### 关键路径
+| 优先级 | 来源 | 路径 |
+|---|---|---|
+| 100 | 项目级 | `<项目根>/.dsh/skills/` |
+| 200 | 项目级（共享） | `<项目根>/.agents/skills/` |
+| 400 | 用户级 | `~/.dsh/skills/` |
+| 500 | 用户级（共享） | `~/.agents/skills/` |
+
+项目根 = 最近的 `.git` 祖先目录。
+
+### SKILL.md 要求
+- frontmatter 必填 `name`（kebab-case）与 `description`；
+- 可选 `whenToUse`、`metadata`、`disable-model-invocation`、`user-invocable`；
+- 目录内 `scripts/`、`references/` 等资源通过 skill 的 base directory 引用。
+
+### 安装 / 更新
+```bash
+# 项目级（在本仓库内工作时生效）
+mkdir -p .dsh/skills
+ln -s ../../skills/pdf .dsh/skills/pdf
+
+# 用户级（全局生效）
+mkdir -p ~/.dsh/skills
+ln -s "$PWD/skills/pdf" ~/.dsh/skills/pdf
+```
+
+> DSH 内置/插件提供的 skills（`office`、`univer`、`bcdp-browser`、`computer-use`、`feishu`、`dsh-doc` 等）来自各插件包，不在上述目录中。
 
 ---
 
@@ -137,8 +173,8 @@ cp -R /path/to/this/repo/skills/docx .agent/skills/docx
 由于不同平台机制差异大，维护「同一 skill 多端可用」时：
 
 1. **本仓库 `skills/` 是唯一事实源（single source of truth）**——所有修改在这里做。
-2. 用**手动复制或软链接**同步到 OpenCode / Antigravity 等平台（见上文）。
-3. **Claude Code** 靠 marketplace 白名单，**Codex / ZCode 自建** 靠手动复制/软链接。
+2. **DSH** 通过项目级 `.dsh/skills/` 或用户级 `~/.dsh/skills/` 的软链接同步（本仓库已接入）。
+3. **Claude Code** 靠 marketplace 白名单，**OpenCode / Codex / ZCode / Antigravity** 靠手动复制/软链接。
 4. 跑 `bash skills-handbook/scripts/snapshot.sh` 刷新快照，确认各端真的装上了。
 
 ---

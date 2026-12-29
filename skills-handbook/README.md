@@ -1,6 +1,6 @@
 # Skills Handbook —— 已安装 Skills 知识库
 
-> 这个文件夹解决一个问题：**我在 Claude Code / OpenCode / Codex / ZCode / Antigravity 上到底装了哪些 skill，各自怎么用？**  
+> 这个文件夹解决一个问题：**我在 DeepSeek Harness (DSH) / Claude Code / OpenCode / Codex / ZCode / Antigravity 上到底装了哪些 skill，各自怎么用？**  
 > 它和仓库根的 `skills/` 互补：
 > - `skills/` = skill 的**源码与开发**（SKILL.md + scripts + resources）
 > - `skills-handbook/` = skill 的**登记与速查**（装在哪 + 怎么用）
@@ -20,13 +20,13 @@
 ```
 skills-handbook/
 ├── README.md          ← 你在这里
-├── platforms.md       # 五平台机制对照表（装在哪、怎么装）
+├── platforms.md       # 六平台机制对照表（DSH 优先；装在哪、怎么装）
 ├── inventory.md       # 总清单矩阵（人维护：每个 skill 装在哪）
 ├── snapshots/         # 脚本自动生成：各平台当前安装快照（真实事实）
 ├── cheatsheets/       # 重要 skill 的速查表（人维护：怎么用）
 │   └── _template.md   # 速查表统一模板
 └── scripts/
-    └── snapshot.sh    # 扫描五平台 → 生成 snapshots/*.md
+    └── snapshot.sh    # 扫描六平台 → 生成 snapshots/*.md
 ```
 
 ---
@@ -53,7 +53,7 @@ bash skills-handbook/scripts/snapshot.sh
 
 ### 刷新快照（机器干）
 ```bash
-# 扫描五平台，覆盖写入 snapshots/（不动 inventory 和 cheatsheets）
+# 扫描六平台，覆盖写入 snapshots/（不动 inventory 和 cheatsheets）
 bash skills-handbook/scripts/snapshot.sh
 
 # 只想在终端看一眼，不写文件
@@ -75,6 +75,7 @@ bash skills-handbook/scripts/snapshot.sh list
 
 | 平台 | 状态 |
 |------|------|
+| DeepSeek Harness (DSH) | ✅ 项目级 `.dsh/skills`、`.agents/skills`；用户级 `~/.dsh/skills`、`~/.agents/skills` |
 | Claude Code | ✅ 通过 marketplace.json 白名单扫描 |
 | OpenCode | ✅ `~/.config/opencode/skills/` |
 | Codex | ✅ `~/.codex/skills/` |
