@@ -55,5 +55,5 @@ pdftoppm -jpeg -r 150 document.pdf page
 - 跨平台一致：三平台装的 docx 是同一份代码，行为一致。
 
 ## 相关
-- 关联 skill：`pdf`（PDF 处理）、`doc-coauthoring`（文档协作流程）
+- 关联 skill：`pdf`（PDF 处理）
 - 参考快照：[`../snapshots/claude-code.md`](../snapshots/claude-code.md) · [`../snapshots/opencode.md`](../snapshots/opencode.md) · [`../snapshots/zcode.md`](../snapshots/zcode.md)

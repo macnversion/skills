@@ -125,7 +125,7 @@ Open Code 和 Antigravity 等工具通常通过读取本地特定的配置文件
     python3 skills-manager/manage_skills.py --help
     ```
 
-详细使用说明请参考 [skills-manager/README.md](skills-manager/README.md)。
+详细使用说明可运行 `python3 skills-manager/manage_skills.py --help` 查看。
 
 ---
 

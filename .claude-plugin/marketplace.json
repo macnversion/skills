@@ -10,34 +10,9 @@
   },
   "plugins": [
     {
-      "name": "algorithmic-art",
-      "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration.",
-      "source": "./skills/algorithmic-art"
-    },
-    {
-      "name": "brand-guidelines",
-      "description": "Applies Anthropic's official brand colors and typography to any sort of artifact.",
-      "source": "./skills/brand-guidelines"
-    },
-    {
-      "name": "canvas-design",
-      "description": "Create beautiful visual art in .png and .pdf documents using design philosophy.",
-      "source": "./skills/canvas-design"
-    },
-    {
       "name": "frontend-design",
       "description": "Create distinctive, production-grade frontend interfaces with high design quality.",
       "source": "./skills/frontend-design"
-    },
-    {
-      "name": "slack-gif-creator",
-      "description": "Knowledge and utilities for creating animated GIFs optimized for Slack.",
-      "source": "./skills/slack-gif-creator"
-    },
-    {
-      "name": "theme-factory",
-      "description": "Toolkit for styling artifacts with a theme. 10 pre-set themes with colors/fonts.",
-      "source": "./skills/theme-factory"
     },
     {
       "name": "docx",
@@ -60,16 +35,6 @@
       "source": "./skills/xlsx"
     },
     {
-      "name": "doc-coauthoring",
-      "description": "Guide users through a structured workflow for co-authoring documentation.",
-      "source": "./skills/doc-coauthoring"
-    },
-    {
-      "name": "internal-comms",
-      "description": "Resources for writing internal communications like status reports and updates.",
-      "source": "./skills/internal-comms"
-    },
-    {
       "name": "mcp-builder",
       "description": "Guide for creating high-quality MCP servers in Python or TypeScript.",
       "source": "./skills/mcp-builder"
@@ -80,29 +45,9 @@
       "source": "./skills/skill-creator"
     },
     {
-      "name": "web-artifacts-builder",
-      "description": "Tools for creating multi-component HTML artifacts using React, Tailwind, shadcn/ui.",
-      "source": "./skills/web-artifacts-builder"
-    },
-    {
-      "name": "webapp-testing",
-      "description": "Toolkit for interacting with and testing local web applications using Playwright.",
-      "source": "./skills/webapp-testing"
-    },
-    {
       "name": "claude-api",
       "description": "Claude API and SDK documentation skill for building LLM-powered applications",
       "source": "./skills/claude-api"
-    },
-    {
-      "name": "academy-guide",
-      "description": "Recommends relevant Claude Academy courses, tutorials, and use cases when users ask how to use Claude",
-      "source": "./skills/academy-guide"
-    },
-    {
-      "name": "discernment-nudge",
-      "description": "Appends two or three short follow-up questions after a substantive answer to help users check key facts, probe the reasoning, and notice missing context",
-      "source": "./skills/discernment-nudge"
     }
   ]
 }
